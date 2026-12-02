@@ -1,0 +1,171 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f2f5fa;
+    color: #243047;
+}
+
+header {
+    background: #173b70;
+    color: white;
+    text-align: center;
+    padding: 24px 12px;
+}
+
+header h1 {
+    margin: 0 0 8px;
+}
+
+header p {
+    margin: 0;
+}
+
+main {
+    width: 92%;
+    max-width: 1000px;
+    margin: 25px auto;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    margin-bottom: 22px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px #00000012;
+}
+
+h2, h3 {
+    color: #173b70;
+}
+
+label {
+    display: block;
+    margin-top: 14px;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+input, select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #cbd2df;
+    border-radius: 5px;
+    font-size: 15px;
+    background: white;
+}
+
+button {
+    background: #1764c0;
+    color: white;
+    padding: 11px 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 15px;
+    margin-right: 5px;
+}
+
+button:hover {
+    background: #104b92;
+}
+
+.secondary {
+    background: #64748b;
+}
+
+.danger {
+    background: #c0392b;
+}
+
+.danger:hover {
+    background: #922b21;
+}
+
+.hidden {
+    display: none;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.topbar h2 {
+    margin: 0;
+}
+
+.note {
+    color: #68758a;
+    font-size: 13px;
+    margin-top: 14px;
+}
+
+.result {
+    border-left: 5px solid #1764c0;
+    background: #f5f8ff;
+    padding: 14px;
+    margin: 12px 0;
+    border-radius: 5px;
+}
+
+.eligible {
+    color: #167343;
+    font-weight: bold;
+}
+
+.not-eligible {
+    color: #b42318;
+    font-weight: bold;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+}
+
+th, td {
+    border: 1px solid #dce2ec;
+    padding: 10px;
+    text-align: left;
+}
+
+th {
+    background: #eaf0fa;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+footer {
+    text-align: center;
+    color: #68758a;
+    padding: 15px;
+}
+
+@media (max-width: 600px) {
+    main {
+        width: 95%;
+    }
+
+    .card {
+        padding: 15px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+    }
+
+    th, td {
+        padding: 7px;
+        font-size: 13px;
+    }
+}

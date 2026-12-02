@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placement Eligibility System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>PlaceReady</h1>
+    <p>Placement Eligibility Management System</p>
+</header>
+
+<main>
+    <div class="card">
+    <h3>Java Backend Connection</h3>
+
+    <button onclick="testJavaServer()">
+        Test Java Connection
+    </button>
+
+    <p id="serverStatus">Connection not tested yet.</p>
+</div>
+    <!-- Login page -->
+    <section id="loginPage" class="card">
+        <h2>Welcome!</h2>
+        <p>Select your login type</p>
+
+        <label for="loginRole">Login as:</label>
+        <select id="loginRole">
+            <option value="student">Student</option>
+            <option value="admin">Admin / TPO</option>
+        </select>
+
+        <label for="loginName">Name:</label>
+        <input type="text" id="loginName" placeholder="Enter your name">
+
+        <label for="loginPassword">Password:</label>
+        <input type="password" id="loginPassword" placeholder="Enter password">
+
+        <button onclick="login()">Login</button>
+
+        <p class="note">
+            Demo only: enter any non-empty name and password.
+        </p>
+    </section>
+
+    <!-- Student dashboard -->
+    <section id="studentPage" class="hidden">
+        <div class="topbar">
+            <h2>Student Dashboard</h2>
+            <button class="secondary" onclick="logout()">Logout</button>
+        </div>
+
+        <div class="card">
+            <h3>My Academic Profile</h3>
+
+            <form id="studentForm">
+                <label for="studentName">Full Name:</label>
+                <input id="studentName" required>
+
+                <label for="rollNumber">Roll Number / PRN:</label>
+                <input id="rollNumber" required>
+
+                <label for="branch">Branch:</label>
+                <input id="branch" value="AI & DS" required>
+
+                <label for="year">Current Year:</label>
+                <select id="year">
+                    <option value="First Year">First Year</option>
+                    <option value="Second Year">Second Year</option>
+                    <option value="Third Year" selected>Third Year</option>
+                    <option value="Final Year">Final Year</option>
+                </select>
+
+                <label for="cgpa">CGPA:</label>
+                <input type="number" id="cgpa" min="0" max="10"
+                       step="0.01" required>
+
+                <label for="tenth">10th Percentage:</label>
+                <input type="number" id="tenth" min="0" max="100"
+                       step="0.01" required>
+
+                <label for="twelfth">12th / Diploma Percentage:</label>
+                <input type="number" id="twelfth" min="0" max="100"
+                       step="0.01" required>
+
+                <label for="backlogs">Active Backlogs:</label>
+                <input type="number" id="backlogs" min="0" step="1" required>
+
+                <button type="submit">Save Profile & Check Eligibility</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h3>My Profile</h3>
+            <div id="profileDetails">Save your academic profile to see it here.</div>
+        </div>
+
+        <div class="card">
+            <h3>Company Eligibility</h3>
+            <div id="studentResults">
+                Save your profile to check company eligibility.
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin dashboard -->
+    <section id="adminPage" class="hidden">
+        <div class="topbar">
+            <h2>Admin / TPO Dashboard</h2>
+            <button class="secondary" onclick="logout()">Logout</button>
+        </div>
+
+        <div class="card">
+            <h3>Placement Summary</h3>
+            <div id="summary"></div>
+        </div>
+
+        <div class="card">
+            <h3>Add or Update Company Criteria</h3>
+
+            <form id="companyForm">
+                <input type="hidden" id="companyId">
+
+                <label for="companyName">Company Name:</label>
+                <input id="companyName" required>
+
+                <label for="minCgpa">Minimum CGPA:</label>
+                <input type="number" id="minCgpa" min="0" max="10"
+                       step="0.01" required>
+
+                <label for="minTenth">Minimum 10th Percentage:</label>
+                <input type="number" id="minTenth" min="0" max="100"
+                       required>
+
+                <label for="minTwelfth">Minimum 12th / Diploma Percentage:</label>
+                <input type="number" id="minTwelfth" min="0" max="100"
+                       required>
+
+                <label for="maxBacklogs">Maximum Allowed Active Backlogs:</label>
+                <input type="number" id="maxBacklogs" min="0" step="1"
+                       required>
+
+                <button type="submit">Save Company</button>
+                <button type="button" class="secondary"
+                        onclick="resetCompanyForm()">Clear Form</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h3>Company Criteria and Eligible Students</h3>
+            <div id="companyTable"></div>
+        </div>
+
+        <div class="card">
+            <h3>Registered Student Profiles</h3>
+            <div id="studentTable"></div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>Placement Eligibility System | Mini Project Demo</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

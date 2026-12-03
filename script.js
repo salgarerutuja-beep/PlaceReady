@@ -1,5 +1,3 @@
-// Sample company criteria for demonstration.
-// These are NOT verified current recruitment criteria.
 
 const defaultCompanies = [
     {
@@ -45,7 +43,6 @@ let students = loadData(STUDENT_KEY, []);
 let currentUser = null;
 
 
-// Load saved data from the browser.
 function loadData(key, defaultValue) {
     try {
         const saved = localStorage.getItem(key);
@@ -56,13 +53,11 @@ function loadData(key, defaultValue) {
 }
 
 
-// Save data in the browser.
 function saveData(key, data) {
     localStorage.setItem(key, JSON.stringify(data));
 }
 
 
-// Show a page and hide the other pages.
 function showPage(pageId) {
     document.getElementById("loginPage").classList.add("hidden");
     document.getElementById("studentPage").classList.add("hidden");
@@ -72,7 +67,6 @@ function showPage(pageId) {
 }
 
 
-// Login function.
 function login() {
     const role = document.getElementById("loginRole").value;
     const name = document.getElementById("loginName").value.trim();
@@ -98,7 +92,6 @@ function login() {
 }
 
 
-// Student dashboard.
 function openStudentDashboard() {
     showPage("studentPage");
 
@@ -118,7 +111,6 @@ function openStudentDashboard() {
 }
 
 
-// Put saved student data into the form.
 function fillStudentForm(student) {
     document.getElementById("studentName").value = student.name;
     document.getElementById("rollNumber").value = student.rollNumber;
@@ -131,7 +123,6 @@ function fillStudentForm(student) {
 }
 
 
-// Save student profile.
 document.getElementById("studentForm").addEventListener("submit", function(event) {
     event.preventDefault();
 
@@ -161,7 +152,6 @@ document.getElementById("studentForm").addEventListener("submit", function(event
         return;
     }
 
-    // Replace an existing profile with the same name, or add a new one.
     const index = students.findIndex(
         item => item.name.toLowerCase() === student.name.toLowerCase()
     );
@@ -181,7 +171,6 @@ document.getElementById("studentForm").addEventListener("submit", function(event
 });
 
 
-// Display profile information.
 function displayStudentProfile(student) {
     document.getElementById("profileDetails").innerHTML = `
         <p><strong>Name:</strong> ${escapeHTML(student.name)}</p>
@@ -196,7 +185,6 @@ function displayStudentProfile(student) {
 }
 
 
-// Check a student's eligibility for one company.
 function checkEligibility(student, company) {
     const reasons = [];
 
@@ -224,8 +212,6 @@ function checkEligibility(student, company) {
 }
 
 
-// Show eligibility results returned by Java.
-// If Java is unavailable, use the existing JavaScript calculation.
 async function displayEligibility(student) {
     const container = document.getElementById("studentResults");
 
@@ -303,15 +289,11 @@ async function displayEligibility(student) {
     }
 }
 
-
-// Admin dashboard.
 function openAdminDashboard() {
     showPage("adminPage");
     displayAdminDashboard();
 }
 
-
-// Display admin summary, companies, and students.
 function displayAdminDashboard() {
     const completeStudents = students.filter(student =>
         student.rollNumber &&
@@ -331,7 +313,6 @@ function displayAdminDashboard() {
 }
 
 
-// Show company criteria and eligible student counts.
 function displayCompanyTable() {
     const container = document.getElementById("companyTable");
 
@@ -384,8 +365,6 @@ function displayCompanyTable() {
     `;
 }
 
-
-// Add or update company.
 document.getElementById("companyForm").addEventListener("submit", function(event) {
     event.preventDefault();
 
@@ -428,7 +407,6 @@ document.getElementById("companyForm").addEventListener("submit", function(event
     resetCompanyForm();
     displayAdminDashboard();
 
-    // Refresh results if the current user is a student.
     if (currentUser && currentUser.role === "student") {
         const student = students.find(
             item => item.name.toLowerCase() === currentUser.name.toLowerCase()
@@ -443,7 +421,6 @@ document.getElementById("companyForm").addEventListener("submit", function(event
 });
 
 
-// Load company details into the form for editing.
 function editCompany(id) {
     const company = companies.find(item => item.id === id);
 
@@ -461,8 +438,6 @@ function editCompany(id) {
     });
 }
 
-
-// Delete a company.
 function deleteCompany(id) {
     const confirmed = confirm(
         "Are you sure you want to delete this company?"
@@ -480,15 +455,11 @@ function deleteCompany(id) {
     resetCompanyForm();
 }
 
-
-// Clear the company form.
 function resetCompanyForm() {
     document.getElementById("companyForm").reset();
     document.getElementById("companyId").value = "";
 }
 
-
-// Display all saved student profiles to the admin.
 function displayStudentTable() {
     const container = document.getElementById("studentTable");
 
@@ -540,8 +511,6 @@ function displayStudentTable() {
     `;
 }
 
-
-// Escape text before displaying user-entered values in HTML.
 function escapeHTML(value) {
     return String(value).replace(/[&<>"']/g, function(character) {
         const replacements = {
@@ -556,8 +525,6 @@ function escapeHTML(value) {
     });
 }
 
-
-// Send the current company criteria to Java.
 async function syncCompaniesToJava() {
     try {
         const response = await fetch(
@@ -588,7 +555,6 @@ async function syncCompaniesToJava() {
 }
 
 
-// Load company criteria from Java when the website starts.
 async function initializeCompanySync() {
     try {
         const response = await fetch(
@@ -620,7 +586,6 @@ async function initializeCompanySync() {
 }
 
 
-// Logout and return to the login screen.
 function logout() {
     currentUser = null;
 
@@ -633,13 +598,12 @@ function logout() {
 }
 
 
-// Start on the login screen.
 showPage("loginPage");
 
 initializeCompanySync();
 
 
-// Test the Java server connection.
+
 async function testJavaServer() {
     const status = document.getElementById("serverStatus");
 
@@ -665,7 +629,7 @@ async function testJavaServer() {
 }
 
 
-// Send student details to Java.
+
 async function sendStudentToJava(student) {
     try {
         const response = await fetch(
